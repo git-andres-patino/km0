@@ -4,6 +4,25 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 
 ---
 
+## 2026-12-12 · Sesión 23: repositorio git (público), sin datos personales
+
+- La carpeta no era un repo; tampoco existía uno en GitHub. Se hizo `git init` (rama `main`) y el primer commit. **Todavía no se ha creado el repo remoto ni se ha subido nada**: falta la confirmación del usuario.
+- **Datos personales fuera del repo** (`.gitignore` en la raíz):
+  - `app/src/data/privado/`: listas reales (café, listas de Google, iglesias). `lib/datos.ts` las carga con `import.meta.glob`; si no existen, usa `app/src/data/ejemplo/` (genéricos).
+    - Verificado: compila sin la carpeta privada, usa los ejemplos y en el compilado no aparece ningún lugar real.
+  - `brain/privado/datos-personales.md`: identificadores reales. En los documentos públicos se usan marcadores: `<UDID_DEL_IPHONE>`, `<TEAM_ID>`, `<id-proyecto-places>`, `<id-proyecto-gemini>`, `<cuenta-facturacion>`, `<lienzo-de-diseño>`, `<lista-maps-cafe>`.
+  - `referencias-uxpilot/`: capturas con lugares reales.
+- **También se cambió:**
+  - Centro por defecto: de la zona del dueño al centro de Medellín (`CENTRO_DEFECTO`).
+  - Enlace de credenciales sin el id del proyecto.
+  - Nombres de listas personales y montos de saldo, quitados de los documentos.
+  - Nombres reales en `brain/assets/gen_v2.py` → genéricos.
+- Commits firmados con el correo anónimo de GitHub (configuración solo de este repo), no con el Gmail.
+- Revisión final con `git grep` de correo, nombre, UDID, team, facturación, proyectos, enlaces, claves, zona y lugares personales: sin resultados.
+- Se borró de nuevo la copia de iCloud `ios/App/App/config 2.xml`. El `.gitignore` ignora los archivos `* 2.*`.
+
+---
+
 ## 2026-12-12 · Sesión 22: vista previa de lugares nuevos (sin guardar)
 
 - **Problema:** en el asistente, los lugares nuevos (que no están en tus listas) no se podían abrir; solo se podían guardar.
