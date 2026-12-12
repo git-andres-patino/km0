@@ -272,7 +272,7 @@ def sello(forma, c, l1, l2, l3, x, y, rot, n):
 def pasaporte():
     S = [('circulo', TINTAS[0], 'MEDELLÍN · COL', 'CAFÉ UNO', '10 DIC 2026', 8, 6, -8),
          ('rect', TINTAS[1], 'ENTRADA · ADMITIDO', 'COCINA UNO', 'EL POBLADO · 11.12.26', 160, 20, 5),
-         ('mancha', TINTAS[3], 'RIONEGRO', 'CASA DOS', '02 · 12 · 26', 10, 150, 0),
+         ('mancha', TINTAS[3], 'SABANETA', 'CASA DOS', '02 · 12 · 26', 10, 150, 0),
          ('octagono', TINTAS[2], 'LAURELES', 'CAFÉ DOS', '28 NOV 2026', 205, 148, -12),
          ('ovalo', TINTAS[4], 'GUARNE · ANT', 'PICNIC UNO', 'PICNIC · 05/12', 150, 290, 7),
          ('cuadrado', TINTAS[5], 'BELÉN', 'CAFÉ TRES', '19 · NOV · 26', 14, 300, -4),

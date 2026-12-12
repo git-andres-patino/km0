@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>km0 · Opción F · Tablero de salidas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#FFC93C}a:hover{color:#FFE08A}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:inherit}
+:focus-visible{outline:2px solid #FFC93C;outline-offset:2px}
+</style>
+</head>
+<body style="margin:0">
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0D1626; color: #E8EEF7; font-family: 'Barlow Condensed', sans-serif; position: relative; overflow: hidden; padding: 24px 16px 0; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <a href="Mundo.html" target="_top" style="display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid #263552; color: #E8EEF7; font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-decoration: none">El Poblado · COL</a>
+    <div style="font-family: 'Space Mono', monospace; font-size: 15px; color: #FFC93C; font-variant-numeric: tabular-nums">15:40</div>
+  </div>
+
+  <div aria-label="Salidas" role="img" style="display: flex; gap: 4px">
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">S<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">A<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">L<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">I<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">D<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">A<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+    <span style="width: 44px; height: 58px; border-radius: 6px; background: #17233A; color: #FFC93C; font-family: 'Space Mono', monospace; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; position: relative">S<span style="position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0D1626"></span></span>
+  </div>
+  <h1 style="margin: -4px 0 0; font-weight: 600; font-size: 20px; color: #9FB0C8; letter-spacing: 0.3px">Tus lugares más cerca, en orden de distancia</h1>
+
+  <div role="group" aria-label="Categoría" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+    <button style="height: 40px; border-radius: 6px; border: 0; background: #FFC93C; color: #0D1626; font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase">Café</button>
+    <button style="height: 40px; border-radius: 6px; border: 1px solid #263552; background: transparent; color: #E8EEF7; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase">Comida</button>
+    <button style="height: 40px; border-radius: 6px; border: 1px solid #263552; background: transparent; color: #E8EEF7; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase">Todo</button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; font-size: 13px; color: #9FB0C8; letter-spacing: 1.2px; text-transform: uppercase; padding: 0 12px">
+    <span>Lugar</span><span style="text-align: right">Dist.</span><span style="text-align: right">Estado</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums">
+    <div style="border-radius: 8px; background: #17233A; border: 1px solid #FFC93C; padding: 12px">
+      <div style="display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; align-items: center; font-size: 14px">
+        <span style="font-weight: 700; color: #FFFFFF">CAFÉ AURORA</span><span style="text-align: right">350 M</span><span style="text-align: right; color: #FFC93C; font-weight: 700">QUIERO IR</span>
+      </div>
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: #9FB0C8; margin-top: 6px">★ 4.9 · 28 reseñas · Cafetería</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; font-family: 'Barlow Condensed', sans-serif">
+        <a href="https://www.google.com/maps" style="height: 40px; border-radius: 6px; background: #FFC93C; color: #0D1626; font-weight: 700; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; text-decoration: none">Cómo llegar</a>
+        <a href="https://www.google.com/maps" style="height: 40px; border-radius: 6px; border: 1px solid #263552; color: #E8EEF7; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; text-decoration: none">Ver en Maps</a>
+      </div>
+    </div>
+    <div style="border-radius: 8px; background: #121D31; padding: 12px; display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; font-size: 14px">
+      <span>TOSTADO</span><span style="text-align: right">600 M</span><span style="text-align: right; color: #7FD1FF">YA FUI</span>
+    </div>
+    <div style="border-radius: 8px; background: #121D31; padding: 12px; display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; font-size: 14px">
+      <span>CAFÉ BRISA</span><span style="text-align: right">800 M</span><span style="text-align: right; color: #FFC93C">QUIERO IR</span>
+    </div>
+    <div style="border-radius: 8px; background: #121D31; padding: 12px; display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; font-size: 14px">
+      <span>COLIBRÍ</span><span style="text-align: right">1,2 KM</span><span style="text-align: right; color: #7FD1FF">YA FUI</span>
+    </div>
+    <div style="border-radius: 8px; background: #121D31; padding: 12px; display: grid; grid-template-columns: 1fr 64px 92px; gap: 0 8px; font-size: 14px">
+      <span>PARQUE</span><span style="text-align: right">2,1 KM</span><span style="text-align: right; color: #FFC93C">QUIERO IR</span>
+    </div>
+  </div>
+
+  <nav aria-label="Principal" style="position: absolute; left: 16px; right: 16px; bottom: 20px; height: 60px; border-radius: 10px; background: #17233A; border: 1px solid #263552; display: flex; align-items: center; justify-content: space-around; padding: 0 6px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase">
+    <a href="OpcionSalidas.html" target="_top" style="color: #FFC93C; font-weight: 700; text-decoration: none; padding: 10px 6px">Salidas</a>
+    <a href="Pasaporte.html" target="_top" style="color: #9FB0C8; text-decoration: none; padding: 10px 6px">Pasaporte</a>
+    <a href="Agregar.html" target="_top" aria-label="Agregar lugar" style="width: 44px; height: 44px; border-radius: 8px; background: #FFC93C; color: #0D1626; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </a>
+    <a href="Asistente.html" target="_top" style="color: #9FB0C8; text-decoration: none; padding: 10px 6px">Asistente</a>
+    <a href="Mundo.html" target="_top" style="color: #9FB0C8; text-decoration: none; padding: 10px 6px">Países</a>
+  </nav>
+</div>
+</body>
+</html>

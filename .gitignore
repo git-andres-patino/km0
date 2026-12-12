@@ -25,3 +25,4 @@ DerivedData/
 *.log
 # Copias que crea iCloud ("archivo 2.ext")
 * 2.*
+.vite/

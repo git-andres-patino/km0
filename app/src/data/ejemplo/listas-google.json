@@ -1,5 +1,194 @@
-{"fecha":"ejemplo","nota":"Datos de EJEMPLO. Los reales van en src/data/privado/listas-google.json (ignorado por git). Fila: [nombre, dirección, lat, lng, nota, listas, tipo, ocasiones].","lugares":[
-["Hotel de ejemplo","Calle 1 #1-1, Rionegro, Antioquia",6.155,-75.374,"",["Hospedajes"],"hotel",[]],
-["Glamping de ejemplo","Vereda de ejemplo, Guatapé, Antioquia",6.233,-75.158,"",["Hospedajes"],"glamping",["cita"]],
-["Mirador de ejemplo","Vía de ejemplo, Medellín, Antioquia",6.214,-75.548,"",["Planes"],"hacer",[]]
-]}
+{
+"fecha": "ejemplo",
+"nota": "Datos de EJEMPLO (lugares inventados). Los reales van en src/data/privado/listas-google.json (ignorado por git). Fila: [nombre, dirección, lat, lng, nota, listas, tipo, ocasiones].",
+"lugares": [
+[
+"Olivo Cocina",
+"Calle 9 #43B-20, El Poblado, Medellín",
+6.2072,
+-75.566,
+"",
+[
+"Almuerzo"
+],
+"carne",
+[
+"cita"
+]
+],
+[
+"Parrilla del Río",
+"Carrera 43A #14-50, El Poblado, Medellín",
+6.216,
+-75.577,
+"",
+[
+"Almuerzo"
+],
+"carne",
+[]
+],
+[
+"Brunch Sol",
+"Carrera 35 #7-40, El Poblado, Medellín",
+6.2093,
+-75.564,
+"",
+[
+"Café"
+],
+"brunch",
+[]
+],
+[
+"Mar Azul Cocina",
+"Circular 4 #70-30, Laureles, Medellín",
+6.244,
+-75.593,
+"",
+[
+"Almuerzo"
+],
+"pescado",
+[]
+],
+[
+"Taquería Colibrí",
+"Carrera 76 #34-20, Laureles, Medellín",
+6.24,
+-75.596,
+"",
+[
+"Almuerzo"
+],
+"mexicano",
+[
+"cita"
+]
+],
+[
+"Pizzería La Ceiba",
+"Calle 33 #65-10, Conquistadores, Medellín",
+6.244,
+-75.581,
+"",
+[
+"Almuerzo"
+],
+"italiano",
+[]
+],
+[
+"Heladería Polo",
+"Carrera 43 #11-20, El Poblado, Medellín",
+6.212,
+-75.572,
+"",
+[
+"Café"
+],
+"helado",
+[]
+],
+[
+"Rooftop Cielo",
+"Calle 10 #36-50, El Poblado, Medellín",
+6.2095,
+-75.5655,
+"",
+[
+"Planes"
+],
+"bar",
+[
+"eventos"
+]
+],
+[
+"Hotel Boutique de ejemplo",
+"Calle 8 #42-10, El Poblado, Medellín",
+6.208,
+-75.569,
+"",
+[
+"Lugar hospedaje"
+],
+"hotel",
+[]
+],
+[
+"Ecohotel del Bosque",
+"Vereda de ejemplo, Jardín, Antioquia",
+5.598,
+-75.819,
+"",
+[
+"Lugar hospedaje"
+],
+"ecohotel",
+[]
+],
+[
+"Glamping Las Estrellas",
+"Vereda de ejemplo, Guatapé, Antioquia",
+6.233,
+-75.158,
+"",
+[
+"Lugar hospedaje"
+],
+"glamping",
+[
+"cita"
+]
+],
+[
+"Cabañas de la Montaña",
+"Vereda de ejemplo, Santa Elena, Medellín",
+6.216,
+-75.5,
+"",
+[
+"Lugar hospedaje"
+],
+"cabana",
+[]
+],
+[
+"Resort Todo Incluido",
+"Isla de ejemplo, Barú, Bolívar",
+10.17,
+-75.66,
+"",
+[
+"Lugar hospedaje"
+],
+"resort",
+[]
+],
+[
+"Mirador de ejemplo",
+"Vía Las Palmas, Medellín",
+6.214,
+-75.548,
+"",
+[
+"Planes"
+],
+"hacer",
+[]
+],
+[
+"Parque Arví (ejemplo)",
+"Santa Elena, Medellín",
+6.281,
+-75.499,
+"",
+[
+"Planes"
+],
+"hacer",
+[]
+]
+]
+}

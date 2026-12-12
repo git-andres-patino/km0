@@ -6,6 +6,16 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 
 ## 2026-12-12 · Sesión 23: repositorio git (público), sin datos personales
 
+### Página pública `docs/` (lienzo + demo)
+- `docs/index.html`: presentación de km0, **demo en vivo** (`docs/app/`, la app compilada **solo con datos de ejemplo**) y las 34 pantallas del lienzo «Mapa personal de lugares» en 11 filas (primera idea, paletas, estilo claro/oscuro, logos, íconos, v2, Dormir).
+- `docs/disenos/*.html`: cada tablero del lienzo convertido a HTML estático (sin el motor del lienzo; los colores `{{c.x}}` ya resueltos).
+  - Nombres reales de lugares cambiados por inventados (Café Aurora, Café Brisa, Olivo Cocina, Pradera Picnic…); la zona del dueño → El Poblado y Envigado.
+- Datos de ejemplo ampliados (`app/src/data/ejemplo/`): 19 lugares inventados de todos los tipos, más una sede de ejemplo de la Iglesia.
+- Para regenerar la demo: mover `app/src/data/privado` fuera, `npx vite build --outDir ../docs/app --emptyOutDir` desde `app/`, y devolver la carpeta. **Nunca compilar la demo con los datos privados.**
+- Ver en local: configuración «pagina» de `.claude/launch.json` (puerto 5180). Verificado: carga sin errores y se cruzaron los 656 nombres y direcciones privados contra `docs/`: ninguno aparece.
+
+### Repo
+
 - La carpeta no era un repo; tampoco existía uno en GitHub. Se hizo `git init` (rama `main`) y el primer commit. **Todavía no se ha creado el repo remoto ni se ha subido nada**: falta la confirmación del usuario.
 - **Datos personales fuera del repo** (`.gitignore` en la raíz):
   - `app/src/data/privado/`: listas reales (café, listas de Google, iglesias). `lib/datos.ts` las carga con `import.meta.glob`; si no existen, usa `app/src/data/ejemplo/` (genéricos).

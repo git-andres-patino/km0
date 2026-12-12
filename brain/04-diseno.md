@@ -1,6 +1,6 @@
 # 04 · Diseño
 
-Lienzo con todo: `<lienzo-de-diseño>` (enlace en `brain/privado/datos-personales.md`)
+Versión pública del lienzo (sin datos personales) y demo: `docs/index.html`. Lienzo original con todo: `<lienzo-de-diseño>` (enlace en `brain/privado/datos-personales.md`)
 
 ## Qué hay en el lienzo (de arriba a abajo)
 1. Primera versión (espresso con ámbar): Radar, Agregar, Asistente, Pasaporte, Revisar, Países. *Descartada por muy típica.*
