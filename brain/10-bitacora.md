@@ -4,6 +4,19 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 
 ---
 
+## 2026-12-12 · Sesión 24: el método de km0 como skill global
+
+- Se creó el skill global **`desarrollo-de-apps`** (`~/.claude/skills/desarrollo-de-apps/`): la forma de trabajar de este proyecto, para usarla en cualquier app nueva.
+  - Fases: arranque y brain, diseño con opciones en un lienzo, stack de iPhone, APIs con topes, validaciones y publicación.
+  - Ahí quedaron las lecciones de km0: iCloud, firma ad-hoc, modelos de Gemini que se retiran, prepago y límites, y fusión de importaciones.
+- Pedido del usuario incluido en el skill:
+  - **Dos repos desde el inicio**: `<nombre>-privado` con la carpeta `privado/` y `<nombre>` público, para el portafolio. Al arrancar se pregunta si va a GitHub y si será público.
+  - **"Si no está en el brain, no pasó"**: tabla de qué se anota dónde, y `AGENTS.md` / `GEMINI.md` para seguir con otras IA.
+- Verificado: el validador de skills lo aprueba. Paquete en `~/Documents/claude/skills-paquetes/desarrollo-de-apps.skill` (fuera del repo).
+- **Pendiente en km0:** sus datos privados (`brain/privado/`, `app/src/data/privado/`, `referencias-uxpilot/`) todavía no tienen repo privado de respaldo.
+
+---
+
 ## 2026-12-12 · Sesión 23: repositorio git (público), sin datos personales
 
 ### Página pública `docs/` (lienzo + demo)
