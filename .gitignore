@@ -1,0 +1,27 @@
+# ---- Datos PERSONALES del dueño: nunca al repo público ----
+app/src/data/privado/
+brain/privado/
+referencias-uxpilot/
+
+# ---- Dependencias y compilados ----
+node_modules/
+app/node_modules/
+app/node_modules.nosync/
+app/dist/
+app/dev-dist/
+
+# ---- iOS (además de app/ios/.gitignore) ----
+app/ios/App/App/public/
+app/ios/App/build/
+app/ios/App/Pods/
+**/xcuserdata/
+DerivedData/
+
+# ---- Sistema y editores ----
+.DS_Store
+*.local
+.env
+.env.*
+*.log
+# Copias que crea iCloud ("archivo 2.ext")
+* 2.*

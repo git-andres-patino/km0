@@ -1,0 +1,8 @@
+{
+  "fuente": "Datos de EJEMPLO para el repo público. Los reales van en src/data/privado/lista-cafe.json (ignorado por git). Fila: [nombre, nota, dirección, lat, lng, calificación, reseñas, categoría].",
+  "lugares": [
+    ["Café de ejemplo 1", "", "Calle 10 #40-20, El Poblado, Medellín, Antioquia", 6.2088, -75.5672, 4.7, 850, "Cafetería"],
+    ["Restaurante de ejemplo", "", "Carrera 70 #44-10, Laureles, Medellín, Antioquia", 6.2466, -75.5899, 4.6, 1200, "Restaurante"],
+    ["Panadería de ejemplo", "", "Calle 52 #49-20, Centro, Medellín, Antioquia", 6.2518, -75.5636, 4.5, 400, "Panadería"]
+  ]
+}

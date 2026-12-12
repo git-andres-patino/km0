@@ -1,0 +1,6 @@
+{
+  "appId": "co.km0.app",
+  "appName": "km0",
+  "webDir": "dist",
+  "ios": { "contentInset": "never", "backgroundColor": "#10131C" }
+}

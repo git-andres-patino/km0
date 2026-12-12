@@ -1,0 +1,5 @@
+{"fecha":"ejemplo","nota":"Datos de EJEMPLO. Los reales van en src/data/privado/listas-google.json (ignorado por git). Fila: [nombre, dirección, lat, lng, nota, listas, tipo, ocasiones].","lugares":[
+["Hotel de ejemplo","Calle 1 #1-1, Rionegro, Antioquia",6.155,-75.374,"",["Hospedajes"],"hotel",[]],
+["Glamping de ejemplo","Vereda de ejemplo, Guatapé, Antioquia",6.233,-75.158,"",["Hospedajes"],"glamping",["cita"]],
+["Mirador de ejemplo","Vía de ejemplo, Medellín, Antioquia",6.214,-75.548,"",["Planes"],"hacer",[]]
+]}
