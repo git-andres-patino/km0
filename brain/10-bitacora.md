@@ -16,7 +16,7 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 
 ### Repo
 
-- La carpeta no era un repo; tampoco existía uno en GitHub. Se hizo `git init` (rama `main`) y el primer commit. Repo público creado y subido (con confirmación del usuario): https://github.com/git-andres-patino/km0. Verificado en GitHub: no están las carpetas privadas y los commits usan el correo anónimo. GitHub Pages (para ver `docs/` como sitio) aún no está activado.
+- La carpeta no era un repo; tampoco existía uno en GitHub. Se hizo `git init` (rama `main`) y el primer commit. Repo público creado y subido (con confirmación del usuario): https://github.com/git-andres-patino/km0. Verificado en GitHub: no están las carpetas privadas y los commits usan el correo anónimo. GitHub Pages activado desde `main` /docs: **https://git-andres-patino.github.io/km0/** (verificado: página, demo y diseños cargan). Está en el README raíz y como «website» del repo. Pages es gratis para repos públicos. Cada cambio en `docs/` que se suba se publica solo.
 - **Datos personales fuera del repo** (`.gitignore` en la raíz):
   - `app/src/data/privado/`: listas reales (café, listas de Google, iglesias). `lib/datos.ts` las carga con `import.meta.glob`; si no existen, usa `app/src/data/ejemplo/` (genéricos).
     - Verificado: compila sin la carpeta privada, usa los ejemplos y en el compilado no aparece ningún lugar real.
