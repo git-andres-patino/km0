@@ -23,6 +23,7 @@ Aquí está todo lo decidido sobre **km0**, una app personal para guardar y desc
 | [../referencias-uxpilot/](../referencias-uxpilot) | Las 5 pantallas originales que hizo UX Pilot, como referencia |
 
 ## Links clave
+- **Página pública y demo** (GitHub Pages, carpeta `docs/`): https://git-andres-patino.github.io/km0/ · Repo: https://github.com/git-andres-patino/km0
 
 - **Lienzo de diseño** (todas las pantallas, paletas, logos): `<lienzo-de-diseño>` (enlace en `brain/privado/datos-personales.md`)
 - **Lista de Google Maps "Café"** (127 lugares, compartida): `<lista-maps-cafe>` (enlace en `brain/privado/datos-personales.md`)
