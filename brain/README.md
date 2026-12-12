@@ -20,13 +20,13 @@ Aquí está todo lo decidido sobre **km0**, una app personal para guardar y desc
 | [10-bitacora.md](10-bitacora.md) | **Bitácora**: qué se hizo en cada sesión, qué se encontró y qué falta |
 | [11-instalar-en-iphone.md](11-instalar-en-iphone.md) | Paso a paso para instalarla en el iPhone por cable y probar en el simulador |
 | [assets/](assets) | Logo Pin cero en SVG (claro y oscuro) |
-| [../referencias-uxpilot/](../referencias-uxpilot) | Las 5 pantallas originales que hizo UX Pilot, como referencia |
+| `privado/referencias/` (repo privado) | Las 5 pantallas originales que hizo UX Pilot, como referencia |
 
 ## Links clave
 - **Página pública y demo** (GitHub Pages, carpeta `docs/`): https://git-andres-patino.github.io/km0/ · Repo: https://github.com/git-andres-patino/km0
 
-- **Lienzo de diseño** (todas las pantallas, paletas, logos): `<lienzo-de-diseño>` (enlace en `brain/privado/datos-personales.md`)
-- **Lista de Google Maps "Café"** (127 lugares, compartida): `<lista-maps-cafe>` (enlace en `brain/privado/datos-personales.md`)
+- **Lienzo de diseño** (todas las pantallas, paletas, logos): `<lienzo-de-diseño>` (enlace en `privado/datos-personales.md`)
+- **Lista de Google Maps "Café"** (127 lugares, compartida): `<lista-maps-cafe>` (enlace en `privado/datos-personales.md`)
 
 ## Cómo usar este brain
 

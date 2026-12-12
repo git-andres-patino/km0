@@ -4,7 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
   base: './',
-  server: { host: true, port: 5173 },
+  server: { host: true, port: 5173, fs: { allow: ['..'] } }, // '..' para leer privado/datos/ (repo privado)
   plugins: [
     react(),
     VitePWA({

@@ -1,5 +1,5 @@
 {
-"fuente": "Datos de EJEMPLO para el repo público (lugares inventados). Los reales van en src/data/privado/lista-cafe.json (ignorado por git). Fila: [nombre, nota, dirección, lat, lng, calificación, reseñas, categoría].",
+"fuente": "Datos de EJEMPLO para el repo público (lugares inventados). Los reales van en privado/datos/ (repo privado) → lista-cafe.json (ignorado por git). Fila: [nombre, nota, dirección, lat, lng, calificación, reseñas, categoría].",
 "lugares": [
 [
 "Café Aurora",

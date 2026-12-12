@@ -55,4 +55,4 @@ cd ios/App && xcodebuild -project App.xcodeproj -scheme App -configuration Debug
 xcrun devicectl device install app --device <UDID_DEL_IPHONE> /tmp/km0-dev/Build/Products/Debug-iphoneos/App.app
 xcrun devicectl device process launch --device <UDID_DEL_IPHONE> co.km0.app
 ```
-(`<UDID_DEL_IPHONE>` es el iPhone del usuario y `<TEAM_ID>` su Personal Team. Para listarlos: `xcrun devicectl list devices`. Los valores reales del dueño están en `brain/privado/datos-personales.md`, que no se sube al repo.)
+(`<UDID_DEL_IPHONE>` es el iPhone del usuario y `<TEAM_ID>` su Personal Team. Para listarlos: `xcrun devicectl list devices`. Los valores reales del dueño están en `privado/datos-personales.md`, que no se sube al repo.)

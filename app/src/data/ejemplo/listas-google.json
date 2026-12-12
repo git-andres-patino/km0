@@ -1,6 +1,6 @@
 {
 "fecha": "ejemplo",
-"nota": "Datos de EJEMPLO (lugares inventados). Los reales van en src/data/privado/listas-google.json (ignorado por git). Fila: [nombre, dirección, lat, lng, nota, listas, tipo, ocasiones].",
+"nota": "Datos de EJEMPLO (lugares inventados). Los reales van en privado/datos/ (repo privado) → listas-google.json (ignorado por git). Fila: [nombre, dirección, lat, lng, nota, listas, tipo, ocasiones].",
 "lugares": [
 [
 "Olivo Cocina",

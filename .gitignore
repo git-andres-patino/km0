@@ -1,7 +1,6 @@
 # ---- Datos PERSONALES del dueño: nunca al repo público ----
-app/src/data/privado/
-brain/privado/
-referencias-uxpilot/
+# (en GitHub es el repo privado km0-privado)
+privado/
 
 # ---- Dependencias y compilados ----
 node_modules/

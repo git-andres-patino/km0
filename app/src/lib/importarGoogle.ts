@@ -1,4 +1,4 @@
-// Importación única de las listas de Google Maps del usuario (data/privado/listas-google.json, sesión 9; en el repo público hay datos de ejemplo).
+// Importación única de las listas de Google Maps del usuario (privado/datos/listas-google.json, sesión 9; en el repo público hay datos de ejemplo).
 // Se fusiona con lo que ya hay (mismo sitio = a menos de 60 m): suma listas y ocasiones, sin duplicar.
 // Los de tipo "hacer" (miradores, talleres…) se guardan aparte para la futura sección "Hacer".
 import { datosIniciales } from './datos';
@@ -65,7 +65,7 @@ export function migrarPlanes(actuales: Lugar[]): Lugar[] | null {
   return nuevos.length ? [...actuales, ...nuevos] : null;
 }
 
-/** Una vez: las "Iglesia Universal" que estaban como plan pasan a tipo iglesia, y se agregan las de data/privado/iglesias.json. */
+/** Una vez: las "Iglesia Universal" que estaban como plan pasan a tipo iglesia, y se agregan las de privado/datos/iglesias.json. */
 export function migrarIglesias(actuales: Lugar[]): Lugar[] | null {
   if (localStorage.getItem('km0.iglesias.v1')) return null;
   localStorage.setItem('km0.iglesias.v1', '1');

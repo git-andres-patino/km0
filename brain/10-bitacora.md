@@ -13,7 +13,15 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
   - **Dos repos desde el inicio**: `<nombre>-privado` con la carpeta `privado/` y `<nombre>` público, para el portafolio. Al arrancar se pregunta si va a GitHub y si será público.
   - **"Si no está en el brain, no pasó"**: tabla de qué se anota dónde, y `AGENTS.md` / `GEMINI.md` para seguir con otras IA.
 - Verificado: el validador de skills lo aprueba. Paquete en `~/Documents/claude/skills-paquetes/desarrollo-de-apps.skill` (fuera del repo).
-- **Pendiente en km0:** sus datos privados (`brain/privado/`, `app/src/data/privado/`, `referencias-uxpilot/`) todavía no tienen repo privado de respaldo.
+- **Repo privado `km0-privado` creado** (https://github.com/git-andres-patino/km0-privado, visibilidad PRIVATE verificada).
+  - Lo privado quedó en **una sola carpeta `privado/`** en la raíz, como dice el método nuevo:
+    - `datos-personales.md` (antes `brain/privado/`);
+    - `datos/` (antes `app/src/data/privado/`);
+    - `referencias/` (antes `referencias-uxpilot/`).
+  - `privado/` es su propio repo git y el público la ignora.
+  - `lib/datos.ts` lee `../../../privado/datos/*.json`. En Vite, `server.fs.allow: ['..']`.
+  - Verificado: con la carpeta compila con tus datos reales; sin ella, con los de ejemplo.
+  - Para otro computador: clonar `km0` y, dentro, `git clone …/km0-privado privado`.
 
 ---
 
@@ -24,7 +32,7 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 - `docs/disenos/*.html`: cada tablero del lienzo convertido a HTML estático (sin el motor del lienzo; los colores `{{c.x}}` ya resueltos).
   - Nombres reales de lugares cambiados por inventados (Café Aurora, Café Brisa, Olivo Cocina, Pradera Picnic…); la zona del dueño → El Poblado y Envigado.
 - Datos de ejemplo ampliados (`app/src/data/ejemplo/`): 19 lugares inventados de todos los tipos, más una sede de ejemplo de la Iglesia.
-- Para regenerar la demo: mover `app/src/data/privado` fuera, `npx vite build --outDir ../docs/app --emptyOutDir` desde `app/`, y devolver la carpeta. **Nunca compilar la demo con los datos privados.**
+- Para regenerar la demo: mover `privado/datos` fuera, `npx vite build --outDir ../docs/app --emptyOutDir` desde `app/`, y devolver la carpeta. **Nunca compilar la demo con los datos privados.**
 - Ver en local: configuración «pagina» de `.claude/launch.json` (puerto 5180). Verificado: carga sin errores y se cruzaron los 656 nombres y direcciones privados contra `docs/`: ninguno aparece.
 
 ### Repo

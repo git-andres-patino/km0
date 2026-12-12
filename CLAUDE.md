@@ -13,4 +13,4 @@ Reglas rápidas:
 - La IA de la app es **solo Gemini**. No se paga UX Pilot.
 - Escribir todo en español (Colombia).
 - **Cada avance va a `brain/10-bitacora.md`** (lo más nuevo arriba): qué se hizo, qué se verificó y qué falta. El usuario quiere poder seguir con otra IA leyendo solo el brain.
-- **El repo es público:** nunca subir datos personales. Van en `brain/privado/` y `app/src/data/privado/` (ignorados por git); en los documentos se usan marcadores `<…>`.
+- **Dos repos:** este es público (`km0`) y no lleva datos personales. Todo lo personal va en `privado/`, que es el repo privado `km0-privado` (ignorado por el público). En los documentos se usan marcadores `<…>`.

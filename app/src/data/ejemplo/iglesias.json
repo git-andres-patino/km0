@@ -1,6 +1,6 @@
 {
 "fecha": "ejemplo",
-"nota": "Datos de EJEMPLO. Los reales van en src/data/privado/iglesias.json (ignorado por git). Fila: [nombre, dirección, ciudad, lat, lng, calificación, reseñas].",
+"nota": "Datos de EJEMPLO. Los reales van en privado/datos/ (repo privado) → iglesias.json (ignorado por git). Fila: [nombre, dirección, ciudad, lat, lng, calificación, reseñas].",
 "lugares": [
 [
 "Iglesia Universal del Reino de Dios · Sede de ejemplo",
