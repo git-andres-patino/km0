@@ -8,11 +8,11 @@ import { buscarLugares, type ResultadoPlace } from '../lib/places';
 import { IcEnviar, IcFlecha } from '../ui/Iconos';
 
 interface Mensaje { de: 'yo' | 'km0'; texto: string; mios?: Lugar[]; externos?: ResultadoPlace[]; }
-interface Props { lugares: Lugar[]; centro: Punto; filtro: FiltroCalidad; modelo: string; onAbrir: (id: string) => void; onGuardar: (l: Lugar[]) => void; onVer: (l: Lugar) => void; }
+interface Props { lugares: Lugar[]; centro: Punto; zona?: string; filtro: FiltroCalidad; modelo: string; onAbrir: (id: string) => void; onGuardar: (l: Lugar[]) => void; onVer: (l: Lugar) => void; }
 
 const fmt = new Intl.NumberFormat('es-CO');
 
-export function Asistente({ lugares, centro, filtro, modelo, onAbrir, onGuardar, onVer }: Props) {
+export function Asistente({ lugares, centro, zona, filtro, modelo, onAbrir, onGuardar, onVer }: Props) {
   const [msgs, setMsgs] = useState<Mensaje[]>([]);
   const [txt, setTxt] = useState('');
   const [cargando, setCargando] = useState(false);
@@ -32,23 +32,48 @@ export function Asistente({ lugares, centro, filtro, modelo, onAbrir, onGuardar,
           const zona = l.direccion.split(',').map((x) => x.trim()).filter((x) => !/^(Antioquia|Colombia)$/.test(x)).slice(-2).join(', ') || l.ciudad;
           return `${l.id} | ${l.nombre} | ${nombreTipo(l.tipo)}${l.categoria ? ' (' + l.categoria + ')' : ''} | ${zona} | ${l.estado === 'fui' ? 'ya fui' : l.estado === 'quiero' ? 'quiero ir' : 'guardado'} | ${formatoDistancia(d)} | ${l.calificacion ?? '?'}★ | ${(l.ocasiones ?? []).join(',')}`;
         }).join('\n');
-      const r = await preguntarAsistente(modelo, q, resumen, msgs);
+      // "Cerca de mí" no le dice nada a Gemini: se usa el barrio del lugar guardado más cercano.
+      const cercano = resumen.split('\n')[0]?.split(' | ')[3] ?? '';
+      const zonaTexto = zona && zona !== 'Cerca de mí' && !zona.includes('aprox') ? zona : cercano || zona || '';
+      const r = await preguntarAsistente(modelo, q, resumen, msgs, zonaTexto);
       const mios = r.ids.map((id) => lugares.find((l) => l.id === id)).filter(Boolean) as Lugar[];
       let externos: ResultadoPlace[] | undefined;
+      let errorBusqueda = '';
+      const descartes = { guardados: 0, filtro: 0, cerrados: 0, total: 0 };
       if (r.buscar) {
-        // Nada que ya esté guardado (mismo placeId o a menos de 40 m).
-        const yaGuardado = (p: ResultadoPlace) => lugares.some((l) => (l.placeId && l.placeId === p.placeId) || distanciaKm(l, p) < 0.04);
-        try { externos = (await buscarLugares(r.buscar, centro, 10)).filter((p) => !p.cerrado && !yaGuardado(p) && pasaFiltro(p, filtro) !== false).slice(0, 5); }
-        catch (e) { r.respuesta += `\n(${(e as Error).message})`; }
+        // Ya guardado = mismo placeId, o a menos de 40 m Y con nombre parecido (en zonas densas hay muchos locales pegados).
+        const norm = (x: string) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+        const parecido = (a: string, b: string) => { const wa = norm(a), wb = norm(b); return wa.some((w) => wb.includes(w)); };
+        const yaGuardado = (p: ResultadoPlace) => lugares.some((l) => (l.placeId && l.placeId === p.placeId) || (distanciaKm(l, p) < 0.04 && parecido(l.nombre, p.nombre)));
+        try {
+          const todos = await buscarLugares(r.buscar, centro, 20);
+          descartes.total = todos.length;
+          externos = todos.filter((p) => {
+            if (p.cerrado) { descartes.cerrados++; return false; }
+            if (yaGuardado(p)) { descartes.guardados++; return false; }
+            if (pasaFiltro(p, filtro) === false) { descartes.filtro++; return false; }
+            return true;
+          }).slice(0, 5);
+        } catch (e) { errorBusqueda = (e as Error).message; }
       }
       // Gemini escribe su respuesta ANTES de la búsqueda en Google, así que cuando hubo búsqueda el texto lo arma la app con lo que sí se encontró.
       let texto = r.respuesta;
       if (r.buscar) {
         const n = externos?.length ?? 0;
         const intro = mios.length ? `${r.respuesta}\n\n` : '';
-        texto = n
-          ? `${intro}Busqué “${r.buscar}” y encontré ${n} ${n === 1 ? 'lugar que no está' : 'lugares que no están'} en tus listas y pasan tu filtro:`
-          : `${intro}Busqué “${r.buscar}” y no encontré nada nuevo que pase tu filtro (${String(filtro.minEstrellas).replace('.', ',')}★ y ${filtro.minResenas}+ reseñas).`;
+        const filtroTxt = `${String(filtro.minEstrellas).replace('.', ',')}★ y ${filtro.minResenas}+ reseñas`;
+        const porque = [
+          descartes.guardados && `${descartes.guardados} ya están en tus listas`,
+          descartes.filtro && `${descartes.filtro} no pasan tu filtro (${filtroTxt})`,
+          descartes.cerrados && `${descartes.cerrados} cerraron`,
+        ].filter(Boolean).join(', ');
+        texto = errorBusqueda
+          ? `${intro}No pude buscar en Google: ${errorBusqueda}`
+          : n
+            ? `${intro}Busqué “${r.buscar}” y encontré ${n} ${n === 1 ? 'lugar que no está' : 'lugares que no están'} en tus listas y pasan tu filtro:`
+            : descartes.total
+              ? `${intro}Busqué “${r.buscar}”: Google dio ${descartes.total} resultados, pero ${porque}. Prueba con otra zona o baja el filtro en Ajustes.`
+              : `${intro}Busqué “${r.buscar}” y Google no devolvió resultados. Prueba diciéndolo de otra forma o con otra zona.`;
       }
       setMsgs((m) => [...m, { de: 'km0', texto: texto || 'No encontré nada con tu filtro.', mios, externos }]);
     } catch (e) { setMsgs((m) => [...m, { de: 'km0', texto: (e as Error).message }]); }

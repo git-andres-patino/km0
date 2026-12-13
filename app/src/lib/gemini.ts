@@ -136,17 +136,18 @@ const ESQUEMA_ASISTENTE = {
 };
 
 /** Asistente: recibe la pregunta y un resumen de los lugares guardados (no datos personales). */
-export async function preguntarAsistente(modelo: string, pregunta: string, resumen: string, historial: { de: 'yo' | 'km0'; texto: string }[] = []): Promise<RespuestaAsistente> {
+export async function preguntarAsistente(modelo: string, pregunta: string, resumen: string, historial: { de: 'yo' | 'km0'; texto: string }[] = [], zona = ''): Promise<RespuestaAsistente> {
   const instrucciones = 'Eres el asistente de km0, una app personal de lugares. Hablas español de Colombia, breve y útil. '
     + 'Te paso TODOS los lugares guardados del usuario (id | nombre | tipo | barrio y ciudad | estado | distancia | calificación | ocasiones). '
     + 'Usa la conversación anterior para entender preguntas cortas (p. ej. "y uno que no tenga" se refiere a lo último que pidió). '
     + 'Si la pregunta se responde con sus lugares, devuelve sus ids en "ids" (máximo 5, los que mejor encajen por tipo y zona) y explica en "respuesta". '
-    + 'Si pide lugares NUEVOS o no hay buenos candidatos guardados, pon en "buscar" una consulta CONCRETA para Google Places con tipo de comida o de lugar + barrio + ciudad '
-    + '(p. ej. "restaurante mexicano en Laureles, Medellín"; nunca algo genérico como "recomendaciones populares"). '
+    + 'Si pide lugares NUEVOS o no hay buenos candidatos guardados, pon en "buscar" una consulta CONCRETA para Google Places: tipo de comida o de lugar + zona. '
+    + 'La zona es la que el usuario nombre; si no nombra ninguna, usa la ZONA ACTUAL que te paso (nunca inventes un barrio). '
+    + 'Sin adjetivos como "buena", "mejor" o "rica": la app ya filtra por calificación (p. ej. "hamburguesas en Envigado"; nunca algo genérico como "recomendaciones populares"). '
     + 'Si pones "buscar" y no hay guardados que sirvan, deja "respuesta" vacía: la app mostrará lo que encuentre. '
     + 'No inventes lugares ni datos.';
   const charla = historial.slice(-6).map((m) => `${m.de === 'yo' ? 'USUARIO' : 'ASISTENTE'}: ${m.texto}`).join('\n');
-  const txt = await llamar(modelo, [{ text: instrucciones }, { text: 'LUGARES:\n' + resumen }, ...(charla ? [{ text: 'CONVERSACIÓN ANTERIOR:\n' + charla }] : []), { text: 'PREGUNTA: ' + pregunta }], ESQUEMA_ASISTENTE);
+  const txt = await llamar(modelo, [{ text: instrucciones }, { text: 'LUGARES:\n' + resumen }, ...(zona ? [{ text: 'ZONA ACTUAL: ' + zona }] : []), ...(charla ? [{ text: 'CONVERSACIÓN ANTERIOR:\n' + charla }] : []), { text: 'PREGUNTA: ' + pregunta }], ESQUEMA_ASISTENTE);
   try {
     const r = JSON.parse(txt) as Partial<RespuestaAsistente>;
     return { respuesta: r.respuesta ?? '', buscar: r.buscar ?? '', ids: r.ids ?? [] };

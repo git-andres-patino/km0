@@ -4,6 +4,21 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
 
 ---
 
+## 2026-12-12 · Sesión 25: el asistente decía "no encontré nada nuevo" sin razón
+
+- Caso: "Quiero hamburguesa buena que no esté en mi lista" → buscó "hamburguesa buena en Laureles, Medellín" y respondió que no había nada.
+- Causas encontradas en el código:
+  1. **Se tragaba los errores de Google Places**: si fallaba (tope diario, clave, red), el texto de error se reemplazaba por "no encontré nada nuevo". Ese día se habían gastado muchas consultas completando calificaciones, así que es la causa más probable.
+  2. **El barrio "Laureles" era inventado**: venía del ejemplo del prompt de Gemini, no del usuario.
+  3. Pedía solo 10 resultados y descartaba como "ya guardado" cualquier local a menos de 40 m de uno guardado, aunque fuera otro negocio (en Laureles son muchos).
+  4. El "buena" en la consulta no sirve: el filtro de calidad lo pone la app.
+- Arreglos (`pantallas/Asistente.tsx`, `lib/gemini.ts`, `App.tsx`):
+  - Si Places falla, el asistente lo dice ("No pude buscar en Google: …").
+  - Si Google trae resultados pero se descartan todos, dice cuántos y por qué (ya guardados, no pasan el filtro, cerrados).
+  - Pide 20 resultados. "Ya guardado" = mismo placeId, o a menos de 40 m **y** con nombre parecido.
+  - Gemini recibe la ZONA ACTUAL (el lugar elegido o, con GPS, el barrio del guardado más cercano) y tiene prohibido inventar barrios o poner adjetivos.
+- Verificado: `tsc` y `npm run build` pasan. **Falta probarlo en el iPhone** (no estaba conectado) con una búsqueda real.
+
 ## 2026-12-12 · Sesión 24: el método de km0 como skill global
 
 - Se creó el skill global **`desarrollo-de-apps`** (`~/.claude/skills/desarrollo-de-apps/`): la forma de trabajar de este proyecto, para usarla en cualquier app nueva.
