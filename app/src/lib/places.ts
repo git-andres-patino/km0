@@ -25,7 +25,7 @@ const CAMPOS = [
   'places.userRatingCount', 'places.primaryTypeDisplayName', 'places.primaryType', 'places.businessStatus', 'places.addressComponents',
 ].join(',');
 
-interface ComponenteDireccion { longText: string; types: string[] }
+interface ComponenteDireccion { longText?: string; types?: string[] }
 interface PlaceApi {
   id: string; displayName?: { text: string }; formattedAddress?: string; location?: { latitude: number; longitude: number };
   rating?: number; userRatingCount?: number; primaryTypeDisplayName?: { text: string }; primaryType?: string; businessStatus?: string;
@@ -52,7 +52,7 @@ export async function buscarLugares(consulta: string, cerca?: Punto, max = 5): P
   const data = (await r.json()) as { places?: PlaceApi[] };
   return (data.places ?? []).map((p) => {
     const comp = p.addressComponents ?? [];
-    const de = (t: string) => comp.find((c) => c.types.includes(t))?.longText ?? '';
+    const de = (t: string) => comp.find((c) => c.types?.includes(t))?.longText ?? '';
     return {
       placeId: p.id,
       nombre: p.displayName?.text ?? '',

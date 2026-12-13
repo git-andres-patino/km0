@@ -17,7 +17,8 @@ Registro de cada sesión de trabajo: qué se hizo, qué se encontró y qué qued
   - Si Google trae resultados pero se descartan todos, dice cuántos y por qué (ya guardados, no pasan el filtro, cerrados).
   - Pide 20 resultados. "Ya guardado" = mismo placeId, o a menos de 40 m **y** con nombre parecido.
   - Gemini recibe la ZONA ACTUAL (el lugar elegido o, con GPS, el barrio del guardado más cercano) y tiene prohibido inventar barrios o poner adjetivos.
-- Verificado: `tsc` y `npm run build` pasan. Instalado y abierto en el iPhone por cable (BUILD SUCCEEDED). **Falta que el usuario confirme** con una búsqueda real.
+- Verificado: `tsc` y `npm run build` pasan. Instalado y abierto en el iPhone por cable (BUILD SUCCEEDED). 
+- **Causa real, destapada al mostrar el error:** `lib/places.ts` se caía con `undefined is not an object (evaluating 't.types.includes')`: Google Places a veces manda componentes de dirección sin `types`. Toda búsqueda de lugares nuevos fallaba y antes el asistente lo escondía. Arreglo: `c.types?.includes(t)`. Reinstalado en el iPhone. **Falta que el usuario confirme** con una búsqueda real.
 
 ## 2026-12-12 · Sesión 24: el método de km0 como skill global
 
